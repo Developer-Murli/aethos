@@ -79,6 +79,8 @@ Requirements: Docker Desktop.
 docker compose --profile app up -d --build
 powershell -ExecutionPolicy Bypass -File scripts/seed-demo-data.ps1 -PlatformPassword "<platform password>"
 ```
+Seeded demo accounts (local demo only): `platform_admin` / `platform123`. Change before any public deployment.
+
 Open http://localhost:3000. Demo login (local demo only): `foodfast-admin` / `Demo@12345`.
 Try: `curl http://localhost:8081/foodfast/orders/101`
 

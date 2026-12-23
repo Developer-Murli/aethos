@@ -146,7 +146,7 @@ services:
       context: ./frontend/Aethos-Frontend
       dockerfile: Dockerfile
       args:
-        VITE_ENABLE_API_PLAYGROUND: "false"
+        VITE_ENABLE_API_PLAYGROUND: "true"
     ports:
       - "3000:80"
     depends_on:

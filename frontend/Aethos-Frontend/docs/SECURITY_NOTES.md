@@ -1,12 +1,10 @@
-# Aethos frontend security notes for GateKeeper
+# Aethos frontend security notes for Aethos
 
 ## Gateway access policy found in the supplied backend archive
 
 The supplied `smart-gateway-service` `SecurityConfig` configures:
 
-```java
-auth.anyRequest().permitAll()
-```
+The gateway is intentionally public. Customer authentication is done by each tenant's backend. Gateway policies (route, method, rate limit, idempotency) are enforced in the gateway.
 
 The Gateway controller maps `/**` and forwards matching paths to configured target services. The current frontend therefore does **not** treat its Tenant Admin route guard as a security boundary for the Gateway.
 

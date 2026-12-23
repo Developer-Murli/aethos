@@ -19,7 +19,7 @@ import { routeService } from "../../routes/services/routeService";
 import { gatewayService } from "../services/gatewayService";
 import { getApiError } from "../../../../services/api/apiError";
 
-const ENABLED = import.meta.env.VITE_ENABLE_API_PLAYGROUND === "true" || true;
+const ENABLED = import.meta.env.VITE_ENABLE_API_PLAYGROUND === "true";
 const FORBIDDEN_HEADERS = new Set([
   "host",
   "content-length",
