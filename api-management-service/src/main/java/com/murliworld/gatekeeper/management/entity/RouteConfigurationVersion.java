@@ -1,0 +1,36 @@
+package com.murliworld.gatekeeper.management.entity;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+
+import java.time.LocalDateTime;
+
+@Setter
+@Getter
+@AllArgsConstructor
+@NoArgsConstructor
+@Entity
+@Table(name = "route_configuration_versions")
+public class RouteConfigurationVersion {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    Long id;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "organizationId")
+    private Organization organization;
+
+    private String routeId;
+    private Long versionNumber;
+    private String changeType;
+
+    @Column(columnDefinition = "LONGTEXT")
+    private String configurationSnapshot;
+
+    private LocalDateTime createdAt;
+
+}

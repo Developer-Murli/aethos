@@ -1,0 +1,16 @@
+# OPTIONAL GATEWAY PROXY — DO NOT ENABLE until Smart Gateway has server-side
+# authentication/authorization or a reviewed network/edge policy.
+# Merge this location into deploy/nginx.conf only after that security work.
+location /gateway/ {
+    proxy_pass http://smart-gateway-service:8081/;
+    proxy_http_version 1.1;
+    proxy_request_buffering off;
+    proxy_buffering off;
+    proxy_read_timeout 65s;
+    proxy_send_timeout 65s;
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header Authorization $http_authorization;
+}
