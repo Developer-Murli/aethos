@@ -4,7 +4,9 @@ Aethos is a Spring Boot API gateway with a separate control plane and an analyti
 Tenants configure routes through an admin UI; the gateway applies rate limits, idempotency and
 header rules to live traffic and publishes request events to Kafka for analytics.
 
-![Platform Admin Dashboard](docs/platform-overview.png)
+### Live Architecture & Demo Walkthrough (8 Mins)
+[![Watch Aethos Live Demo](docs/platform-overview.png)](https://youtu.be/-i6aCx3GLKE)
+> *Click the image above to watch the 8-minute walkthrough on YouTube (Docker Compose startup, dynamic routing, rate limiting, idempotency, and live Kafka analytics).*
 
 ## Architecture
 
